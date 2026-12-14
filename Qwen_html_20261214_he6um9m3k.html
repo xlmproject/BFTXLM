@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFTXLM - Stellar Token</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy-blue: #05051a; --mars-red: #ff2a2a; --mars-light: #ff6666; }
+        body { background-color: var(--navy-blue); color: var(--mars-red); font-family: 'Orbitron', sans-serif; margin: 0; overflow-x: hidden; min-height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; }
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; background: transparent; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite ease-in-out; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+        .mars-bg { position: fixed; bottom: -150px; right: -100px; width: 600px; height: 600px; background: radial-gradient(circle at 30% 30%, #ff5555, #aa0000, #550000); border-radius: 50%; box-shadow: 0 0 100px rgba(255, 42, 42, 0.3), inset -50px -50px 100px rgba(0,0,0,0.8); z-index: 1; opacity: 0.8; }
+        .rocket { position: fixed; bottom: 10%; left: 10%; width: 120px; z-index: 2; animation: floatRocket 6s ease-in-out infinite; }
+        @keyframes floatRocket { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+        .astronaut { position: fixed; top: 15%; right: 15%; width: 150px; z-index: 2; animation: floatAstro 8s ease-in-out infinite; }
+        @keyframes floatAstro { 0%, 100% { transform: translateY(0) rotate(5deg); } 50% { transform: translateY(-40px) rotate(-5deg); } }
+        .content { z-index: 10; text-align: center; background: rgba(5, 5, 26, 0.85); padding: 2.5rem; border-radius: 20px; border: 2px solid var(--mars-red); backdrop-filter: blur(10px); max-width: 650px; width: 90%; box-shadow: 0 0 30px rgba(255, 42, 42, 0.2); }
+        .logo { width: 120px; height: 120px; margin-bottom: 1rem; filter: drop-shadow(0 0 10px var(--mars-red)); }
+        h1 { font-size: 3.5rem; margin: 0.5rem 0; text-shadow: 0 0 15px var(--mars-red); letter-spacing: 2px; }
+        .issuer { font-size: 0.85rem; color: var(--mars-light); word-break: break-all; background: rgba(255, 42, 42, 0.1); padding: 10px; border-radius: 8px; margin: 1rem 0; border: 1px solid var(--mars-red); }
+        .description { font-size: 1rem; line-height: 1.6; color: #ffcccc; margin: 1.5rem 0; font-weight: 400; }
+        .ownership { font-size: 0.9rem; color: #ffffff; background: rgba(255, 42, 42, 0.15); padding: 10px; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--mars-red); }
+        .main-btn { display: inline-block; margin-top: 10px; padding: 18px 40px; background-color: var(--mars-red); color: var(--navy-blue); text-decoration: none; font-weight: 900; font-size: 1.3rem; border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 20px rgba(255, 42, 42, 0.5); }
+        .main-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 42, 42, 0.8); background-color: #ff4444; }
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } .rocket { width: 80px; left: 5%; bottom: 5%; } .astronaut { width: 100px; top: 10%; right: 5%; } .mars-bg { width: 400px; height: 400px; bottom: -100px; right: -100px; } }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="mars-bg"></div>
+    <div class="rocket">
+        <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="rocketBody" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#e0e0e0;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#c0c0c0;stop-opacity:1" /></linearGradient></defs>
+            <path d="M20,140 L10,180 L30,170 Z" fill="#ff2a2a" /><path d="M80,140 L90,180 L70,170 Z" fill="#ff2a2a" /><path d="M45,150 L50,190 L55,150 Z" fill="#ff2a2a" />
+            <ellipse cx="50" cy="140" rx="25" ry="60" fill="url(#rocketBody)" /><path d="M25,140 Q50,20 75,140 Z" fill="#ff2a2a" />
+            <circle cx="50" cy="100" r="12" fill="#05051a" stroke="#ffffff" stroke-width="3" /><circle cx="50" cy="100" r="8" fill="#44aaff" opacity="0.8" />
+            <path d="M35,190 Q50,230 65,190 Q50,210 35,190" fill="#ffaa00"><animate attributeName="d" values="M35,190 Q50,230 65,190 Q50,210 35,190; M35,190 Q50,240 65,190 Q50,220 35,190; M35,190 Q50,230 65,190 Q50,210 35,190" dur="0.5s" repeatCount="indefinite" /></path>
+        </svg>
+    </div>
+    <div class="astronaut">
+        <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="25" y="30" width="50" height="60" rx="10" fill="#cccccc" /><rect x="30" y="35" width="40" height="55" rx="15" fill="#ffffff" />
+            <circle cx="50" cy="35" r="22" fill="#ffffff" /><circle cx="50" cy="35" r="16" fill="#222222" /><ellipse cx="50" cy="35" rx="12" ry="10" fill="#44aaff" opacity="0.7" />
+            <path d="M30,50 Q15,60 20,75" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round" /><path d="M70,50 Q85,60 80,75" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round" />
+            <path d="M40,85 L35,110" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round" /><path d="M60,85 L65,110" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round" />
+            <circle cx="50" cy="60" r="5" fill="#ff2a2a" />
+        </svg>
+    </div>
+    <div class="content">
+        <img src="logo.svg" alt="BFTXLM Logo" class="logo">
+        <h1>BFTXLM</h1>
+        <p class="issuer">Issuer: GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT</p>
+        <p class="description">The Stellar blockchain is an open-source, decentralized protocol designed for fast, low-cost, and cross-border financial transactions. It enables the creation, transfer, and trading of digital assets with high efficiency, security, and minimal environmental impact.</p>
+        <p class="ownership">🚀 The buyer becomes the absolute owner of the tokens. The token and its website will remain active on Cloudflare indefinitely.</p>
+        <a href="https://stellarterm.com" target="_blank" class="main-btn">Trade on StellarTerm</a>
+    </div>
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div'); star.className = 'star';
+            star.style.left = Math.random() * 100 + '%'; star.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 3 + 1; star.style.width = size + 'px'; star.style.height = size + 'px';
+            star.style.animationDelay = Math.random() * 3 + 's'; star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
