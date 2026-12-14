@@ -1,0 +1,24 @@
+name="BFTXLM"
+description="A digital asset on the Stellar network, representing ownership and facilitating transactions. This token is active indefinitely on Cloudflare Pages at https://bftxlm.pages.dev/. The buyer becomes the absolute owner of the tokens."
+issuer="GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT"
+home_domain="https://bftxlm.pages.dev/"
+network_passphrase="stellar-core-test-beta" # Use 'Public United Network ;stellar-core: 18.0.0' for public network
+CURRENCIES=[
+  {
+    code="BFTXLM"
+    display_decimals=7
+    issuer="GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT"
+  }
+]
+DOCUMENTATION = [
+    {
+      type = "text/html"
+      url = "https://bftxlm.pages.dev/"
+    }
+]
+PHYSICAL_ADDRESS = [
+    {
+      key = "description"
+      value = "The token and its website will remain active on Cloudflare indefinitely. The buyer becomes the absolute owner of the tokens."
+    }
+]
