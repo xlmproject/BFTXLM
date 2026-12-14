@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="BFT TOKEN — a digital asset on the Stellar network, presented in a contemporary digital art gallery.">
+  <meta property="og:title" content="BFT TOKEN | Digital Art Gallery">
+  <meta property="og:description" content="A digital asset on Stellar, framed for a new creative frontier.">
+  <meta property="og:image" content="https://bftxlm.pages.dev/logo.svg">
+  <title>BFT TOKEN — Digital Art Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071326;
+      --bg-deep: #040b17;
+      --panel: rgba(12, 30, 54, .72);
+      --line: rgba(171, 202, 239, .17);
+      --ink: #f2f5fb;
+      --muted: #a9b8cc;
+      --ice: #b9dcff;
+      --blue: #63aaf7;
+      --gold: #d9c6a0;
+      --futura: Futura, "Futura PT", "Century Gothic", "Avenir Next", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 77% 15%, rgba(49, 104, 164, .2), transparent 34rem),
+        radial-gradient(ellipse at 12% 70%, rgba(30, 83, 132, .16), transparent 35rem),
+        linear-gradient(145deg, #091a31 0%, var(--bg) 50%, #050d1b 100%);
+      font-family: var(--futura);
+      letter-spacing: .018em;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .ambient, .ambient::before, .ambient::after { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .ambient {
+      opacity: .46;
+      background-image: radial-gradient(1px 1px at 8% 18%, #e5f2ff 98%, transparent),
+        radial-gradient(1px 1px at 74% 29%, #b8d8ff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 42% 73%, #d7eaff 98%, transparent),
+        radial-gradient(1px 1px at 91% 82%, #e4f0ff 98%, transparent),
+        radial-gradient(1px 1px at 23% 92%, #b2d8ff 98%, transparent);
+      background-size: 290px 250px, 360px 300px, 420px 340px, 320px 280px, 390px 310px;
+      animation: starDrift 44s linear infinite;
+    }
+    .ambient::before {
+      content: "";
+      inset: auto -10vw 6vh auto;
+      width: 38rem; height: 38rem; border-radius: 50%;
+      background: radial-gradient(circle, rgba(41, 111, 181, .13), rgba(41, 111, 181, .025) 48%, transparent 70%);
+      filter: blur(7px); animation: breathe 10s ease-in-out infinite alternate;
+    }
+    .ambient::after {
+      content: "";
+      inset: 12vh auto auto -15vw;
+      width: 30rem; height: 30rem; border-radius: 50%;
+      background: radial-gradient(circle, rgba(115, 162, 208, .09), transparent 68%);
+      animation: breathe 13s ease-in-out infinite alternate-reverse;
+    }
+    .layout { position: relative; z-index: 1; }
+    .shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      height: 88px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(185, 220, 255, .1);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand img { width: 38px; height: 38px; }
+    .brand-name { font-size: 13px; font-weight: 600; letter-spacing: .2em; }
+    .brand-sub { display: block; color: #8298b5; font-size: 9px; letter-spacing: .22em; margin-top: 4px; }
+    .network { display: flex; align-items: center; gap: 9px; color: #adc3dc; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .network-dot { width: 6px; height: 6px; border-radius: 50%; background: #82d5b5; box-shadow: 0 0 12px rgba(130, 213, 181, .8); }
+    main { padding-bottom: 60px; }
+    .hero {
+      min-height: 650px; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      gap: clamp(36px, 6vw, 88px); padding: 76px 0 86px;
+    }
+    .eyebrow { color: var(--ice); font-size: 10px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+    h1 { max-width: 620px; margin: 20px 0 18px; font-size: clamp(46px, 6.4vw, 82px); line-height: .99; letter-spacing: -.055em; font-weight: 500; }
+    h1 span { display: block; color: #9ec9f4; font-style: italic; font-weight: 400; }
+    .intro { max-width: 510px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 22px; border: 1px solid rgba(185, 220, 255, .32); border-radius: 2px;
+      text-decoration: none; text-transform: uppercase; font-size: 10px; letter-spacing: .18em;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .button:hover { transform: translateY(-3px); border-color: rgba(204, 230, 255, .78); }
+    .button-primary { color: #071326; background: linear-gradient(110deg, #d9eaff, #91c3f5); border-color: transparent; box-shadow: 0 9px 35px rgba(87, 157, 223, .17); }
+    .button-primary:hover { background: #e5f1ff; }
+    .button-quiet { color: #d4e2f2; background: rgba(255,255,255,.015); }
+    .arrow { font-size: 15px; line-height: 0; }
+    .issuer-mini { margin-top: 35px; color: #738aa7; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .issuer-mini strong { display: block; margin-top: 9px; color: #a9bdd3; font-size: 10px; font-weight: 400; letter-spacing: .035em; text-transform: none; overflow-wrap: anywhere; }
+    .gallery { position: relative; display: grid; place-items: center; min-height: 475px; perspective: 1100px; }
+    .halo { position: absolute; width: min(440px, 90%); aspect-ratio: 1; border: 1px solid rgba(156, 198, 239, .11); border-radius: 50%; box-shadow: 0 0 100px rgba(70, 137, 203, .09), inset 0 0 85px rgba(70, 137, 203, .045); }
+    .halo::before, .halo::after { content: ""; position: absolute; border: 1px solid rgba(156, 198, 239, .12); border-radius: 50%; inset: 9%; }
+    .halo::after { inset: 19%; border-style: dashed; opacity: .7; animation: rotate 55s linear infinite; }
+    .art-frame {
+      position: relative; width: min(330px, 76vw); padding: 13px;
+      background: linear-gradient(135deg, #d9c8a5, #6f654f 19%, #e5d7b8 35%, #756849 52%, #d6c49e 75%, #675a40);
+      box-shadow: 0 32px 75px rgba(0,0,0,.5), 0 0 55px rgba(103, 166, 224, .14);
+      transform: rotateY(-8deg) rotateX(3deg); animation: floatFrame 7s ease-in-out infinite;
+    }
+    .art-frame::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(38, 34, 25, .55); pointer-events: none; }
+    .art-mat { background: linear-gradient(145deg, #0b1d35, #06101e); padding: 15px; box-shadow: inset 0 0 22px rgba(0,0,0,.8); }
+    .artwork { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #071326; }
+    .frame-caption { position: absolute; left: 50%; bottom: -39px; transform: translateX(-50%); color: #9cb2ca; white-space: nowrap; font-size: 9px; letter-spacing: .26em; text-transform: uppercase; }
+    .frame-caption span { color: #e2d3b2; margin: 0 7px; }
+    .section { padding: 75px 0; border-top: 1px solid rgba(185, 220, 255, .1); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    h2 { margin: 12px 0 0; font-size: clamp(29px, 4vw, 43px); font-weight: 400; letter-spacing: -.035em; }
+    .section-note { max-width: 360px; color: #91a5bd; font-size: 12px; line-height: 1.8; }
+    .info-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .info-card { padding: 28px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(17, 39, 66, .62), rgba(7, 20, 37, .55)); }
+    .info-card h3 { margin: 0 0 13px; font-size: 11px; letter-spacing: .2em; font-weight: 600; text-transform: uppercase; color: #d1e5fb; }
+    .info-card p { margin: 0; color: #9fb0c5; font-size: 13px; line-height: 1.95; }
+    .data-row { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 13px 0; border-bottom: 1px solid rgba(185,220,255,.1); }
+    .data-row:last-child { border-bottom: 0; }
+    .data-label { color: #7f96b1; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .data-value { color: #d4e2f1; font-size: 11px; overflow-wrap: anywhere; }
+    .copy-button { border: 0; color: #9bcaf6; background: none; padding: 0 0 0 8px; cursor: pointer; font: inherit; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .note-card { margin-top: 18px; padding: 22px 25px; border-left: 2px solid rgba(156, 198, 239, .52); background: rgba(14, 34, 58, .42); color: #91a5bd; font-size: 11px; line-height: 1.9; }
+    footer { padding: 27px 0 34px; border-top: 1px solid rgba(185, 220, 255, .1); display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; color: #6f849d; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    footer a { color: #9bb9d8; text-decoration: none; }
+    .toast { position: fixed; z-index: 5; left: 50%; bottom: 26px; transform: translate(-50%, 15px); opacity: 0; background: #d9eaff; color: #071326; padding: 10px 16px; font-size: 10px; letter-spacing: .08em; transition: .25s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @keyframes starDrift { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 290px -250px, -360px 300px, 420px -340px, -320px 280px, 390px -310px; } }
+    @keyframes breathe { from { transform: scale(.92); opacity: .55; } to { transform: scale(1.08); opacity: 1; } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes floatFrame { 0%,100% { transform: translateY(0) rotateY(-8deg) rotateX(3deg); } 50% { transform: translateY(-12px) rotateY(-4deg) rotateX(1deg); } }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 67px 0 78px; gap: 38px; }
+      .hero-copy { text-align: center; }
+      .intro { margin-left: auto; margin-right: auto; }
+      .actions { justify-content: center; }
+      .issuer-mini { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .gallery { min-height: 420px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 32px, 1160px); }
+      header { height: 72px; }
+      .network { font-size: 8px; letter-spacing: .1em; }
+      h1 { font-size: 49px; }
+      .intro { font-size: 13px; }
+      .gallery { min-height: 360px; }
+      .art-frame { width: min(285px, 78vw); }
+      .data-row { grid-template-columns: 1fr; gap: 7px; }
+      .info-card { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="layout">
+    <div class="shell">
+      <header>
+        <a class="brand" href="#top" aria-label="BFT TOKEN home">
+          <img src="./logo.svg" alt="BFT monogram">
+          <span><span class="brand-name">BFT TOKEN</span><span class="brand-sub">THE DIGITAL ART EDITION</span></span>
+        </a>
+        <div class="network"><span class="network-dot"></span> Stellar Network <span aria-hidden="true">/</span> Mainnet</div>
+      </header>
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow">A digital asset · A creative canvas</div>
+            <h1 id="hero-title">Value meets <span>visual culture.</span></h1>
+            <p class="intro">BFT TOKEN is a digital asset issued on the Stellar network. Presented through a contemporary art-gallery lens, BFT brings a distinctive visual identity to the evolving world of digital assets.</p>
+            <div class="actions">
+              <a class="button button-primary" href="https://stellarterm.com" target="_blank" rel="noopener noreferrer">Trade BFT <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="button button-quiet" href="#about">Discover BFT <span class="arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="issuer-mini">Stellar issuer address<strong>GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT</strong></div>
+          </div>
+          <div class="gallery" aria-label="BFT TOKEN artwork displayed in a gallery frame">
+            <div class="halo" aria-hidden="true"></div>
+            <div class="art-frame">
+              <div class="art-mat">
+                <svg class="artwork" viewBox="0 0 500 500" role="img" aria-labelledby="art-title art-desc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="art-title">BFT TOKEN abstract gallery artwork</title>
+                  <desc id="art-desc">A luminous geometric BFT monogram in a dark blue abstract field.</desc>
+                  <defs>
+                    <radialGradient id="bgGlow" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#183b61"/><stop offset=".62" stop-color="#0a1c32"/><stop offset="1" stop-color="#050d19"/></radialGradient>
+                    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f0df"/><stop offset=".38" stop-color="#91bce3"/><stop offset=".72" stop-color="#d7d4c2"/><stop offset="1" stop-color="#6b9ac8"/></linearGradient>
+                    <filter id="glow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <rect width="500" height="500" fill="url(#bgGlow)"/>
+                  <circle cx="250" cy="250" r="188" fill="none" stroke="#8ebce9" stroke-opacity=".28" stroke-width="1"/>
+                  <circle cx="250" cy="250" r="158" fill="none" stroke="#c4d9ed" stroke-opacity=".18" stroke-dasharray="3 12"/>
+                  <path d="M70 250H430M250 70V430" stroke="#a9cbed" stroke-opacity=".12"/>
+                  <path d="M112 139L250 60L388 139L388 361L250 440L112 361Z" fill="none" stroke="#8db6df" stroke-opacity=".28" stroke-width="1.2"/>
+                  <g filter="url(#glow)" fill="none" stroke="url(#metal)" stroke-linejoin="round" stroke-linecap="square">
+                    <path d="M157 154H261C305 154 330 178 330 212C330 239 314 256 287 264C321 272 343 294 343 327C343 369 310 394 260 394H157Z" stroke-width="17"/>
+                    <path d="M177 190H257C281 190 294 200 294 219C294 239 279 250 255 250H177M177 285H260C287 285 306 296 306 324C306 346 290 358 261 358H177" stroke-width="12"/>
+                    <path d="M250 154V394" stroke-width="5" stroke-opacity=".8"/>
+                  </g>
+                  <circle cx="250" cy="250" r="5" fill="#e9f3ff"/>
+                  <g fill="#d4e8fc" opacity=".78"><circle cx="114" cy="139" r="2"/><circle cx="388" cy="139" r="2"/><circle cx="112" cy="361" r="2"/><circle cx="388" cy="361" r="2"/><circle cx="250" cy="60" r="2"/><circle cx="250" cy="440" r="2"/></g>
+                  <text x="250" y="463" text-anchor="middle" fill="#a9c8e8" font-size="10" letter-spacing="5" font-family="Futura, sans-serif">BFT TOKEN</text>
+                </svg>
+              </div>
+            </div>
+            <div class="frame-caption">BFT <span>·</span> Digital Collection <span>·</span> 001</div>
+          </div>
+        </section>
+
+        <section class="section" id="about" aria-labelledby="about-title">
+          <div class="section-head">
+            <div><div class="eyebrow">The network · The asset</div><h2 id="about-title">Built on Stellar.</h2></div>
+            <p class="section-note">A purpose-built network for moving value and issuing digital assets across an open global system.</p>
+          </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <h3>About Stellar</h3>
+              <p>Stellar is an open blockchain network designed to support payments and tokenized assets. It enables people and organizations to issue, hold, and transfer digital assets using the Stellar network and its decentralized consensus protocol. BFT TOKEN is identified on Stellar by its asset code and issuer address.</p>
+            </article>
+            <article class="info-card">
+              <h3>BFT asset details</h3>
+              <div class="data-row"><span class="data-label">Asset name</span><span class="data-value">BFT TOKEN</span></div>
+              <div class="data-row"><span class="data-label">Asset code</span><span class="data-value">BFT</span></div>
+              <div class="data-row"><span class="data-label">Network</span><span class="data-value">Stellar Mainnet</span></div>
+              <div class="data-row"><span class="data-label">Issuer</span><span class="data-value">GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT <button class="copy-button" type="button" id="copyIssuer">Copy</button></span></div>
+              <div class="data-row"><span class="data-label">Trading</span><span class="data-value"><a href="https://stellarterm.com" target="_blank" rel="noopener noreferrer">StellarTerm ↗</a></span></div>
+            </article>
+          </div>
+          <div class="note-card"><strong style="color:#c4d9ed;font-weight:500;">Token control:</strong> When BFT units are transferred to a buyer’s Stellar account, the receiving account controls those units on the network, subject to Stellar protocol rules, any applicable issuer settings, and applicable law. This is a technical description and does not create or guarantee unlimited legal ownership or rights beyond those rules.</div>
+          <div class="note-card"><strong style="color:#c4d9ed;font-weight:500;">Website availability:</strong> This site is prepared for deployment on Cloudflare Pages at <a href="https://bftxlm.pages.dev/">bftxlm.pages.dev</a>. It is intended to remain published, but uninterrupted or indefinite availability cannot be guaranteed and depends on the hosting account, provider policies, and ongoing configuration. Token value and liquidity are not guaranteed.</div>
+        </section>
+      </main>
+      <footer>
+        <span>© <span id="year"></span> BFT TOKEN · Digital Art Edition</span>
+        <span>Issued on Stellar · <a href="https://stellarterm.com" target="_blank" rel="noopener noreferrer">Trade page</a></span>
+        <span>Digital assets involve risk. Do your own research.</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Issuer address copied</div>
+  <script>
+    (() => {
+      const issuer = 'GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT';
+      const copyButton = document.getElementById('copyIssuer');
+      const toast = document.getElementById('toast');
+      document.getElementById('year').textContent = new Date().getFullYear();
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(issuer);
+          toast.classList.add('show');
+          window.setTimeout(() => toast.classList.remove('show'), 1800);
+        } catch (error) {
+          const range = document.createRange();
+          const textNode = document.createTextNode(issuer);
+          const temporary = document.createElement('textarea');
+          temporary.value = issuer;
+          temporary.setAttribute('readonly', '');
+          temporary.style.position = 'absolute';
+          temporary.style.left = '-9999px';
+          document.body.appendChild(temporary);
+          temporary.select();
+          try { document.execCommand('copy'); } finally { temporary.remove(); }
+          toast.textContent = 'Copy attempted — please verify the address';
+          toast.classList.add('show');
+          window.setTimeout(() => { toast.classList.remove('show'); toast.textContent = 'Issuer address copied'; }, 2200);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
