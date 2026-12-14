@@ -7,7 +7,7 @@ ORG_URL = "https://bftxlm.pages.dev/"
 ORG_LOGO = "https://bftxlm.pages.dev/logo.png
 
 [[CURRENCIES]]
-code = "BFT TOKEN"
+code = "BFTXLM"
 issuer = "GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT"
 name = "BFT TOKEN"
 desc = "BFT TOKEN is a digital asset issued on the Stellar network. Explore its visual identity and asset information at the official BFT TOKEN website."
