@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFTXLM Token</title>
+    <style>
+        body {
+            font-family: 'Sporty-Red-Font', sans-serif; /* Replace 'Sporty-Red-Font' with an actual sporty font */
+            background-color: navy;
+            color: red; /* This would be the text color, adjust as needed */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            /* Placeholder for animated background - you'll need to implement this */
+            background-image: url('path/to/your/animated-mars-background.gif');
+            background-size: cover;
+            background-position: center;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        h1 {
+            color: white; /* Adjust color for better contrast if needed */
+            margin-bottom: 20px;
+        }
+        .token-info {
+            margin-bottom: 30px;
+        }
+        .token-info p {
+            margin-bottom: 10px;
+        }
+        .trade-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: red; /* Button color, adjust as needed */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease;
+        }
+        .trade-button:hover {
+            background-color: darkred; /* Darker red on hover */
+        }
+
+        /* Styles for Mars setting elements - you'll need to add actual images and animations */
+        .mars-setting {
+            position: relative;
+            width: 100%;
+            height: 300px; /* Adjust as needed */
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        .astronaut {
+            position: absolute;
+            bottom: 20px;
+            left: 10%;
+            width: 100px; /* Adjust size */
+            animation: float 5s ease-in-out infinite;
+        }
+        .rocket {
+            position: absolute;
+            bottom: 30px;
+            right: 10%;
+            width: 80px; /* Adjust size */
+            animation: ascend 7s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes ascend {
+            0% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(-150px); opacity: 0.8; }
+            100% { transform: translateY(-300px); opacity: 0; }
+        }
+    </style>
+    <!-- Link to your custom CSS file if you create one -->
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to BFTXLM</h1>
+        <div class="token-info">
+            <p>Issuer Address: GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT</p>
+            <p>Token Name: BFTXLM</p>
+            <p>Description: A digital asset on the Stellar network, representing ownership and facilitating transactions. The buyer becomes the absolute owner of the tokens.</p>
+        </div>
+        <a href="https://stellarterm.com" class="trade-button" target="_blank">Trade BFTXLM Now</a>
+
+        <!-- Placeholder for Mars setting -->
+        <div class="mars-setting">
+            <!-- You would add your NASA-style astronaut and rocket images here -->
+            <!-- <img src="path/to/nasa-astronaut.png" alt="Astronaut" class="astronaut"> -->
+            <!-- <img src="path/to/nasa-rocket.png" alt="Rocket" class="rocket"> -->
+        </div>
+    </div>
+
+    <!-- You can add JavaScript here for more complex animations or interactions -->
+    <!-- <script src="script.js"></script> -->
+</body>
+</html>
