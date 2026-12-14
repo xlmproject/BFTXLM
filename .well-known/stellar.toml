@@ -4,7 +4,7 @@ NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"
 [DOCUMENTATION]
 ORG_NAME = "BFT TOKEN"
 ORG_URL = "https://bftxlm.pages.dev/"
-ORG_LOGO = "https://bftxlm.pages.dev/logo.svg"
+ORG_LOGO = "https://bftxlm.pages.dev/logo.png
 ORG_DESCRIPTION = "BFT TOKEN is a digital asset issued on the Stellar network, presented through a contemporary digital art gallery experience."
 
 [[CURRENCIES]]
@@ -12,5 +12,5 @@ code = "BFT"
 issuer = "GD3K6CJQNNYIBZSJKC5KT5VHRHGKJCPWWVTCMBO77ZU3GLUKG2FBFBFT"
 name = "BFT TOKEN"
 desc = "BFT TOKEN is a digital asset issued on the Stellar network. Explore its visual identity and asset information at the official BFT TOKEN website."
-image = "https://bftxlm.pages.dev/logo.svg"
+image = "https://bftxlm.pages.dev/logo.png
 conditions = "Holding and transfer of BFT are subject to Stellar network rules, any applicable issuer settings, and applicable law. No guarantee of token value, liquidity, or uninterrupted website availability is made."
